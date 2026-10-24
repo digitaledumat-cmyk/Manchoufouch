@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { href: "/#mots-cles", label: "Mots-clés" },
   { href: "/#audit-seo", label: "Audit SEO" },
   { href: "/pricing", label: "Crédits" },
-  { href: "/dashboard/create-article", label: "SEO Backlink" },
+  { href: "/articles", label: "SEO Backlink" },
 ];
 
 export function SiteHeader() {
