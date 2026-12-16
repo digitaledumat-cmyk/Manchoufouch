@@ -75,7 +75,12 @@ export function buildMetadata({
       images: [absoluteUrl(image)],
     },
     robots: noIndex
-      ? { index: false, follow: false }
+      ? {
+          index: false,
+          follow: false,
+          nocache: true,
+          googleBot: { index: false, follow: false },
+        }
       : { index: true, follow: true },
   };
 }

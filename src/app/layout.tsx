@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Outfit } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 
-import { AppShell } from "@/components/layout/app-shell";
-import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { JsonLd } from "@/components/seo/json-ld";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
-import { getAllMoroccoSeoKeywords } from "@/lib/data/morocco-seo-keywords";
+import { CATEGORIES } from "@/data/annonces";
+import { organizationJsonLd } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { SITE_CONFIG } from "@/lib/seo/site";
 
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-geist-sans",
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +28,6 @@ export const metadata: Metadata = {
     title: SITE_CONFIG.seoTitle,
     description: SITE_CONFIG.description,
     path: "/",
-    keywords: getAllMoroccoSeoKeywords().slice(0, 40),
   }),
   icons: {
     icon: [
@@ -43,6 +43,13 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
+const NAV = CATEGORIES.map((category) => ({
+  slug: category.slug,
+  name: category.name,
+  shortName: category.shortName,
+  navLabel: category.navLabel,
+}));
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -51,12 +58,11 @@ export default function RootLayout({
   return (
     <html
       lang="fr-MA"
-      className={`${outfit.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${jakarta.variable} dark h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
-        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-        <AppShell>{children}</AppShell>
-        <SiteFooter />
+      <body className="flex min-h-full flex-col bg-[#09090B] text-zinc-100">
+        <JsonLd data={organizationJsonLd()} />
+        <SiteChrome nav={NAV}>{children}</SiteChrome>
       </body>
     </html>
   );

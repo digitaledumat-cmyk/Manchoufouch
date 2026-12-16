@@ -31,11 +31,11 @@ function resolveSiteUrl() {
 
 export const SITE_CONFIG = {
   name: "Manchoufouch",
-  tagline: "Agence SEO Maroc",
-  /** Title SEO homepage (sans suffixe marque) — total avec marque ≈ 40–60 car. */
-  seoTitle: "Agence SEO Maroc & backlinks",
+  tagline: "Annonces digitales",
+  /** Title SEO homepage (sans suffixe marque). */
+  seoTitle: "Annonces digitales et SEO au Maroc",
   description:
-    "Référencement Google, backlinks et Ads au Maroc. Manchoufouch booste votre visibilité à Casablanca, Rabat, Marrakech et partout dans le Royaume.",
+    "Manchoufouch repère les nouveaux sites web, marques émergentes, comptes Instagram et nouveautés SEO au Maroc et à l'international. Fiches rédigées, sans échange de lien.",
   url: resolveSiteUrl(),
   locale: "fr_MA",
   twitter: "@manchoufouch",

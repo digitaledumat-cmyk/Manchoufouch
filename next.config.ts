@@ -3,6 +3,15 @@ import type { NextConfig } from "next";
 const emptyModule = "./src/lib/empty-module.js";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/articles", destination: "/", permanent: true },
+      { source: "/articles/:path*", destination: "/", permanent: true },
+      { source: "/pricing", destination: "/a-propos", permanent: true },
+      { source: "/annonces", destination: "/", permanent: true },
+      { source: "/annonces/:path*", destination: "/", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

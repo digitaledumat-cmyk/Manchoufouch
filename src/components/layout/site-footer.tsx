@@ -1,114 +1,86 @@
 import Link from "next/link";
 
-import { getWhatsAppUrl, SITE_CONFIG } from "@/lib/seo/site";
+import type { NavItem } from "@/components/layout/nav";
+import { SITE_CONFIG } from "@/lib/seo/site";
+import { SERVICE_LINKS } from "@/lib/tools";
 
-const FOOTER_LINKS = {
-  information: [
-    { href: "/", label: "Accueil" },
-    { href: "/#services", label: "À propos" },
-    { href: "/#services", label: "Nos services" },
-    { href: "/#faq", label: "FAQ" },
-    { href: "/articles", label: "Articles SEO" },
-  ],
-  services: [
-    { href: "/auth/register", label: "Créer un compte" },
-    { href: "/pricing", label: "Acheter des crédits" },
-    { href: "/dashboard/create-article", label: "SEO Backlink" },
-    { href: "/admin", label: "Panel admin" },
-    { href: "/#audit-seo", label: "Audit score SEO" },
-  ],
-} as const;
-
-export function SiteFooter() {
+export function SiteFooter({ nav }: { nav: NavItem[] }) {
   return (
-    <footer className="border-t border-[var(--brand-navy)] bg-[var(--brand-navy)] text-white">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="space-y-3 sm:col-span-2 lg:col-span-1">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <img
-              src="/logo-mark.svg"
-              alt={`Logo ${SITE_CONFIG.name}`}
-              width={28}
-              height={28}
-              className="size-7 rounded-md bg-white"
-            />
-            <span className="text-lg font-semibold tracking-tight">
-              {SITE_CONFIG.name}
-            </span>
-          </Link>
-          <p className="text-sm text-background/70">
-            Plateforme de référencement et de contenu SEO pour générer du trafic
-            qualifié et maximiser votre retour sur investissement.
+    <footer className="mt-16 border-t border-white/10 bg-[#09090B]">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p className="font-heading text-lg font-semibold text-white">
+            {SITE_CONFIG.name}
           </p>
-          <a
-            href={getWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block text-sm text-background/70 hover:text-background"
-          >
-            Tel / WhatsApp : {SITE_CONFIG.phone}
-          </a>
-          <a
-            href={`mailto:${SITE_CONFIG.email}`}
-            className="block text-sm text-background/70 hover:text-background"
-          >
-            Email : {SITE_CONFIG.email}
-          </a>
-        </div>
-
-        <div>
-          <p className="mb-3 text-sm font-medium">Information</p>
-          <ul className="space-y-2 text-sm text-background/70">
-            {FOOTER_LINKS.information.map((link) => (
-              <li key={link.label}>
-                <Link href={link.href} className="hover:text-background">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="mb-3 text-sm font-medium">Services</p>
-          <ul className="space-y-2 text-sm text-background/70">
-            {FOOTER_LINKS.services.map((link) => (
-              <li key={link.label}>
-                <Link href={link.href} className="hover:text-background">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="mb-3 text-sm font-medium">Contact</p>
-          <p className="text-sm text-background/70">
-            Nos experts vous répondront sous 24 heures.
+          <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">
+            Plateforme éditoriale d’annonces digitales. Nous repérons des sites,
+            des marques et des nouveautés SEO. Nous ne vendons pas de liens et
+            nous ne publions pas de texte masqué.
           </p>
           <a
             href={`mailto:${SITE_CONFIG.email}`}
-            className="mt-4 block text-sm font-medium underline-offset-4 hover:underline"
+            className="mt-4 inline-block text-sm text-zinc-300 hover:text-white"
           >
             {SITE_CONFIG.email}
           </a>
-          <a
-            href={getWhatsAppUrl(
-              "Bonjour Manchoufouch, je souhaite un devis pour des crédits articles SEO.",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-block text-sm font-medium underline-offset-4 hover:underline"
-          >
-            WhatsApp {SITE_CONFIG.phone}
-          </a>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-white">Rubriques</p>
+          <ul className="mt-3 space-y-2 text-sm text-zinc-400">
+            {nav.map((category) => (
+              <li key={category.slug}>
+                <Link
+                  href={`/categorie/${category.slug}`}
+                  className="hover:text-white"
+                >
+                  {category.shortName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-white">Services & outils</p>
+          <ul className="mt-3 space-y-2 text-sm text-zinc-400">
+            {SERVICE_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-white">La rédaction</p>
+          <ul className="mt-3 space-y-2 text-sm text-zinc-400">
+            <li>
+              <Link href="/soumettre" className="hover:text-white">
+                Soumettre une annonce
+              </Link>
+            </li>
+            <li>
+              <Link href="/a-propos" className="hover:text-white">
+                Ligne éditoriale
+              </Link>
+            </li>
+            <li>
+              <Link href="/mentions-legales" className="hover:text-white">
+                Mentions légales
+              </Link>
+            </li>
+            <li>
+              <Link href="/politique-confidentialite" className="hover:text-white">
+                Politique de confidentialité
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
-
-      <div className="border-t border-background/15">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-background/55">
-          © {new Date().getFullYear()} {SITE_CONFIG.name}. Tous droits réservés.
+      <div className="border-t border-white/10">
+        <p className="mx-auto w-full max-w-6xl px-4 py-4 text-xs text-zinc-500 sm:px-6">
+          © {new Date().getFullYear()} {SITE_CONFIG.name}. Les liens sortants des
+          fiches sont en nofollow.
         </p>
       </div>
     </footer>
