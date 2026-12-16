@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Breadcrumb } from "@/components/annonces/breadcrumb";
 import { JsonLd } from "@/components/seo/json-ld";
+import { FootballWidget } from "@/components/tools/football-widget";
 import { MatchBoard } from "@/components/tools/match-board";
 import { getMatches } from "@/lib/providers/matchs";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -81,6 +82,10 @@ export default async function MatchsPage() {
           une cote : seulement le déroulé de la journée, pour savoir quoi
           regarder et à quelle heure.
         </p>
+      </div>
+
+      <div className="mt-10">
+        <FootballWidget />
       </div>
 
       <div className="mt-12">
