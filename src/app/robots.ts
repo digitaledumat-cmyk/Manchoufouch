@@ -2,29 +2,28 @@ import type { MetadataRoute } from "next";
 
 import { SITE_CONFIG } from "@/lib/seo/site";
 
+const PRIVATE_PATHS = [
+  "/api/",
+  "/admin",
+  "/admin/",
+  "/dashboard",
+  "/dashboard/",
+  "/auth",
+  "/auth/",
+];
+
 export default function robots(): MetadataRoute.Robots {
   const origin = SITE_CONFIG.url.replace(/\/$/, "");
-  const host = new URL(origin).host;
 
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/articles/", "/pricing"],
-        disallow: ["/dashboard/", "/admin", "/api/", "/auth/"],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: ["/", "/articles/", "/pricing"],
-        disallow: ["/dashboard/", "/admin", "/api/", "/auth/"],
-      },
-      {
-        userAgent: "bingbot",
-        allow: ["/", "/articles/", "/pricing"],
-        disallow: ["/dashboard/", "/admin", "/api/", "/auth/"],
+        allow: "/",
+        disallow: PRIVATE_PATHS,
       },
     ],
     sitemap: `${origin}/sitemap.xml`,
-    host,
+    host: new URL(origin).host,
   };
 }

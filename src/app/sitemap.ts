@@ -1,41 +1,62 @@
 import type { MetadataRoute } from "next";
 
-import { readPublishedArticles } from "@/lib/seo/published-store";
+import { ANNONCES, CATEGORIES } from "@/data/annonces";
+import { getAnnoncesByCategory } from "@/data/annonces";
+import { latestUpdatedAt } from "@/lib/annonces";
 import { SITE_CONFIG } from "@/lib/seo/site";
 
-export const dynamic = "force-dynamic";
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const origin = SITE_CONFIG.url.replace(/\/$/, "");
-  const now = new Date();
+  const latest = new Date(latestUpdatedAt(ANNONCES));
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: origin,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 1,
-    },
-    {
-      url: `${origin}/articles`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${origin}/pricing`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-  ];
-
-  const clientArticles = (await readPublishedArticles()).map((article) => ({
-    url: `${origin}/articles/${article.slug}`,
-    lastModified: new Date(article.updatedAt),
-    changeFrequency: "daily" as const,
-    priority: 0.85,
+  const staticRoutes: MetadataRoute.Sitemap = (
+    [
+      { path: "/", priority: 1, changeFrequency: "daily", lastModified: latest },
+      {
+        path: "/soumettre",
+        priority: 0.6,
+        changeFrequency: "monthly",
+        lastModified: new Date("2026-12-16T08:00:00+01:00"),
+      },
+      {
+        path: "/a-propos",
+        priority: 0.5,
+        changeFrequency: "monthly",
+        lastModified: new Date("2026-12-16T08:00:00+01:00"),
+      },
+      {
+        path: "/mentions-legales",
+        priority: 0.3,
+        changeFrequency: "yearly",
+        lastModified: new Date("2026-12-16T08:00:00+01:00"),
+      },
+      {
+        path: "/politique-confidentialite",
+        priority: 0.3,
+        changeFrequency: "yearly",
+        lastModified: new Date("2026-12-16T08:00:00+01:00"),
+      },
+    ] as const
+  ).map((route) => ({
+    url: `${origin}${route.path === "/" ? "" : route.path}`,
+    lastModified: route.lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 
-  return [...staticRoutes, ...clientArticles];
+  const categories: MetadataRoute.Sitemap = CATEGORIES.map((category) => ({
+    url: `${origin}/categorie/${category.slug}`,
+    lastModified: new Date(latestUpdatedAt(getAnnoncesByCategory(category.slug))),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const annonces: MetadataRoute.Sitemap = ANNONCES.map((annonce) => ({
+    url: `${origin}/annonce/${annonce.slug}`,
+    lastModified: new Date(annonce.updatedAt),
+    changeFrequency: "weekly",
+    priority: annonce.featured ? 0.7 : 0.6,
+  }));
+
+  return [...staticRoutes, ...categories, ...annonces];
 }
