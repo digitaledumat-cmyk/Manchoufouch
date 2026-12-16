@@ -9,6 +9,7 @@ import { toCard } from "@/lib/annonces";
 import { websiteJsonLd } from "@/lib/seo/editorial-jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { SITE_CONFIG } from "@/lib/seo/site";
+import { SERVICE_LINKS } from "@/lib/tools";
 
 export const revalidate = 86400;
 
@@ -74,6 +75,29 @@ export default function HomePage() {
             >
               Soumettre une annonce
             </Link>
+          </div>
+        </section>
+
+        <section aria-labelledby="services-outils" className="pb-16">
+          <h2 id="services-outils" className="text-2xl font-semibold text-white sm:text-3xl">
+            Services & outils
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-zinc-400">
+            Trois pages indépendantes, mises à jour automatiquement : pharmacies
+            de garde, matchs du jour et programme TV.
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {SERVICE_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-2xl border border-white/10 bg-[#111114] p-5 transition hover:border-[#7C3AED]/60"
+              >
+                <p className="text-xs font-medium text-[#F59E0B]">Accès rapide</p>
+                <h3 className="mt-2 text-lg font-semibold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-zinc-400">{item.description}</p>
+              </Link>
+            ))}
           </div>
         </section>
 

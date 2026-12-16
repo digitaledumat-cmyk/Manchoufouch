@@ -1,0 +1,19 @@
+# Manchoufouch
+
+> Plateforme éditoriale manchoufouch.ma : annonces digitales, et trois outils mis à jour automatiquement.
+
+## Services et outils
+
+- [Pharmacie de garde Maroc](https://manchoufouch.ma/pharmacie-de-garde-maroc): liste par ville, garde de jour et de nuit. Mise à jour toutes les 24 heures (ISR 86400).
+- [Les matchs d'aujourd'hui](https://manchoufouch.ma/les-matchs-d-aujourdhui): programme, horaires Africa/Casablanca et statut. Mise à jour toutes les heures (ISR 3600).
+- [Programme TV Maroc](https://manchoufouch.ma/programme-tv-maroc): grille des chaînes et émissions du jour. Mise à jour toutes les 6 heures (ISR 21600).
+
+## Pages éditoriales
+
+- [Accueil](https://manchoufouch.ma/): annonces digitales, sites, marques et SEO.
+- [Nouveaux sites web](https://manchoufouch.ma/categorie/nouveaux-sites-web)
+- [Comptes Instagram et marques](https://manchoufouch.ma/categorie/comptes-instagram-marques)
+- [Nouveautés SEO et digital](https://manchoufouch.ma/categorie/nouveautes-seo-digital)
+- [Outils et ressources](https://manchoufouch.ma/categorie/outils-ressources)
+- [Soumettre une annonce](https://manchoufouch.ma/soumettre)
+- [Ligne éditoriale](https://manchoufouch.ma/a-propos)
