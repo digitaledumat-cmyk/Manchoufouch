@@ -44,7 +44,7 @@ export const SITE_CONFIG = {
   /** Numéro WhatsApp sans espaces ni + (format international). */
   whatsapp: "212661876103",
   /** Logo carré pour Google Search / Knowledge Graph (≥112×112). */
-  logoPath: "/logo-schema.png",
+  logoPath: "/logo-mark.svg",
   /** Favicon Google Search (multiple de 48×48). */
   faviconPath: "/favicon-48x48.png",
 } as const;
