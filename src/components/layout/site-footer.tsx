@@ -2,12 +2,13 @@ import Link from "next/link";
 
 import type { NavItem } from "@/components/layout/nav";
 import { SITE_CONFIG } from "@/lib/seo/site";
+import { SERVICE_LINKS } from "@/lib/tools";
 
 export function SiteFooter({ nav }: { nav: NavItem[] }) {
   return (
     <footer className="mt-16 border-t border-white/10 bg-[#09090B]">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
-        <div className="md:col-span-2">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+        <div>
           <p className="font-heading text-lg font-semibold text-white">
             {SITE_CONFIG.name}
           </p>
@@ -33,6 +34,18 @@ export function SiteFooter({ nav }: { nav: NavItem[] }) {
                   className="hover:text-white"
                 >
                   {category.shortName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-white">Services & outils</p>
+          <ul className="mt-3 space-y-2 text-sm text-zinc-400">
+            {SERVICE_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-white">
+                  {item.label}
                 </Link>
               </li>
             ))}

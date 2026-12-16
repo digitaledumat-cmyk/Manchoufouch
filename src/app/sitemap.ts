@@ -58,5 +58,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: annonce.featured ? 0.7 : 0.6,
   }));
 
-  return [...staticRoutes, ...categories, ...annonces];
+  const tools: MetadataRoute.Sitemap = (
+    [
+      {
+        path: "/pharmacie-de-garde-maroc",
+        changeFrequency: "daily",
+        priority: 0.7,
+      },
+      {
+        path: "/les-matchs-d-aujourdhui",
+        changeFrequency: "hourly",
+        priority: 0.7,
+      },
+      {
+        path: "/programme-tv-maroc",
+        changeFrequency: "hourly",
+        priority: 0.7,
+      },
+    ] as const
+  ).map((route) => ({
+    url: `${origin}${route.path}`,
+    lastModified: new Date(),
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
+
+  return [...staticRoutes, ...tools, ...categories, ...annonces];
 }
