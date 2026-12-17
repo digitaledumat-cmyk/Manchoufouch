@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
 import { Breadcrumb } from "@/components/annonces/breadcrumb";
+import { CoverImage } from "@/components/media/cover-image";
 import { JsonLd } from "@/components/seo/json-ld";
 import { FootballWidget } from "@/components/tools/football-widget";
 import { MatchBoard } from "@/components/tools/match-board";
+import { SERVICE_COVERS } from "@/lib/covers";
 import { getMatches } from "@/lib/providers/matchs";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { toolPageJsonLd } from "@/lib/seo/tool-jsonld";
@@ -28,7 +30,7 @@ export default async function MatchsPage() {
   const { matches, source } = await getMatches();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <JsonLd
         data={toolPageJsonLd({
           path: PATH,
@@ -42,22 +44,34 @@ export default async function MatchsPage() {
           { name: "Matchs d'aujourd'hui" },
         ]}
       />
-      <p className="mt-6 text-sm font-medium text-[#F59E0B]">Services & outils</p>
-      <h1 className="mt-3 max-w-3xl text-4xl font-semibold text-white sm:text-5xl">
+      <p className="mt-6 text-sm text-zinc-400">Services</p>
+      <h1 className="mt-3 max-w-3xl text-4xl font-semibold text-white">
         Les Matchs d&apos;Aujourd&apos;hui : Programme, Horaires et Compétitions
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-zinc-300">
         Le programme de la journée, converti à l’heure de Casablanca, avec le
         statut de chaque rencontre. La page est recalculée toutes les heures.
       </p>
+      <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-lg border border-white/10">
+        <CoverImage
+          src={SERVICE_COVERS.matchs.src}
+          alt={SERVICE_COVERS.matchs.alt}
+          sizes="(min-width: 1280px) 1100px, 100vw"
+          priority
+        />
+      </div>
 
       <aside className="mt-6 rounded-2xl border border-white/10 bg-[#111114] p-4 text-sm leading-6 text-zinc-300">
-        {source === "fallback"
-          ? "Le flux des rencontres n’est pas connecté. Le programme ci-dessous est un exemple structuré pour la journée en cours, pas le calendrier officiel des compétitions."
+        {source === "api"
+          ? "Programme réel du jour : grands championnats et coupes d’Europe et du Royaume-Uni, compétitions arabes et africaines suivies au Maroc. Les divisions inférieures et les pays peu suivis ne sont pas affichés."
           : matches.length
-            ? "Programme issu du flux configuré, limité aux coups d’envoi datés d’aujourd’hui à Casablanca."
-            : "Le flux répond, et aucune rencontre suivie n’est datée d’aujourd’hui."}
+            ? "La clé API n’est pas configurée. Le tableau ci-dessous est un exemple local, pas le calendrier du jour."
+            : "Le calendrier réel n’a pas pu être chargé. Aucun match d’exemple n’est affiché."}
       </aside>
+
+      <div className="mt-8">
+        <MatchBoard matches={matches} />
+      </div>
 
       <div className="mt-8 max-w-3xl space-y-4 text-[15px] leading-7 text-zinc-300">
         <p>
@@ -66,11 +80,10 @@ export default async function MatchsPage() {
           se lit pas à la même heure qu’un choc de Premier League ou un match
           international : le coup d’envoi annoncé en Europe doit être traduit
           pour le Maroc. Cette page affiche donc chaque horaire dans le fuseau
-          Africa/Casablanca, puis classe la rencontre en trois états. À venir
-          signifie que le coup d’envoi n’a pas sonné. En direct couvre les deux
-          heures qui suivent ce coup d’envoi, le temps d’un match et de ses
-          arrêts. Terminé vient ensuite, sans inventer un score que la source
-          n’a pas fourni.
+          Africa/Casablanca, et reprend le statut du flux : à venir, en direct,
+          terminé ou reporté. Le statut en direct correspond à une rencontre
+          réellement en cours, pas à une fenêtre horaire estimée. Aucun score
+          n’est inventé quand la source ne le donne pas.
         </p>
         <p>
           Le filtre par compétition isole la Botola, la Champions League, La
@@ -88,9 +101,7 @@ export default async function MatchsPage() {
         <FootballWidget />
       </div>
 
-      <div className="mt-12">
-        <MatchBoard matches={matches} />
-      </div>
+
     </div>
   );
 }

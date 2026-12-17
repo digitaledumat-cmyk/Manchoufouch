@@ -40,7 +40,7 @@ export function AnnonceExplorer({
     <section id="annonces" className="scroll-mt-24">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <h2 className="text-2xl font-semibold text-white sm:text-3xl">
+          <h2 className="text-2xl font-semibold text-white md:text-3xl lg:text-4xl">
             {heading}
           </h2>
           {intro ? (
@@ -62,13 +62,13 @@ export function AnnonceExplorer({
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Filtrer par titre, catégorie ou tag"
-            className="h-11 w-full rounded-xl border border-white/10 bg-[#111114] pr-4 pl-10 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-[#7C3AED]"
+            placeholder="Mot-clé, activité ou ville"
+            className="h-11 w-full rounded-lg border border-white/10 bg-[#111114] pr-4 pl-10 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-[#7C3AED]"
           />
         </label>
 
         {lockedCategory ? null : (
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Catégories">
+          <div className="flex gap-1 overflow-x-auto rounded-lg bg-[#18181b] p-1" role="group" aria-label="Catégories">
             <FilterChip
               active={category === "toutes"}
               onClick={() => setCategory("toutes")}
@@ -89,7 +89,7 @@ export function AnnonceExplorer({
       </div>
 
       {filtered.length ? (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((annonce) => (
             <AnnonceCard key={annonce.slug} annonce={annonce} />
           ))}
@@ -118,10 +118,10 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full border px-3 py-1.5 text-sm transition ${
+      className={`shrink-0 rounded-md px-4 py-2 text-sm transition ${
         active
-          ? "border-[#7C3AED] bg-[#7C3AED] text-white"
-          : "border-white/10 bg-[#111114] text-zinc-300 hover:border-white/25"
+          ? "bg-[#111114] text-white"
+          : "text-zinc-400 hover:bg-[#7C3AED]/10 hover:text-white"
       }`}
     >
       {children}

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 
 import { Breadcrumb } from "@/components/annonces/breadcrumb";
+import { CoverImage } from "@/components/media/cover-image";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TvBoard } from "@/components/tools/tv-board";
+import { SERVICE_COVERS } from "@/lib/covers";
 import { getTvPrograms } from "@/lib/providers/tv";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { toolPageJsonLd } from "@/lib/seo/tool-jsonld";
@@ -24,10 +26,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProgrammeTvPage() {
-  const { programs, source } = await getTvPrograms();
+  const { programs, source, now } = await getTvPrograms();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <JsonLd
         data={toolPageJsonLd({
           path: PATH,
@@ -41,8 +43,8 @@ export default async function ProgrammeTvPage() {
           { name: "Programme TV" },
         ]}
       />
-      <p className="mt-6 text-sm font-medium text-[#F59E0B]">Services & outils</p>
-      <h1 className="mt-3 max-w-3xl text-4xl font-semibold text-white sm:text-5xl">
+      <p className="mt-6 text-sm text-zinc-400">Services</p>
+      <h1 className="mt-3 max-w-3xl text-4xl font-semibold text-white">
         Programme TV Maroc : Grille des Chaînes et Émissions du Jour
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-zinc-300">
@@ -50,11 +52,21 @@ export default async function ProgrammeTvPage() {
         internationale, du matin à la première partie de soirée. Mise à jour
         toutes les 6 heures.
       </p>
+      <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-lg border border-white/10">
+        <CoverImage
+          src={SERVICE_COVERS.tv.src}
+          alt={SERVICE_COVERS.tv.alt}
+          sizes="(min-width: 1280px) 1100px, 100vw"
+          priority
+        />
+      </div>
 
       <aside className="mt-6 rounded-2xl border border-white/10 bg-[#111114] p-4 text-sm leading-6 text-zinc-300">
-        {source === "fallback"
-          ? "Le flux télé n’est pas connecté. La grille ci-dessous est un exemple réaliste de journée, pas le conducteur officiel de chaque chaîne."
-          : "Grille issue du flux configuré, limitée aux émissions datées d’aujourd’hui à Casablanca."}
+        {source === "xmltv"
+          ? "Grille lue dans le flux XMLTV, limitée aux chaînes marocaines et francophones, heure de Casablanca."
+          : source === "tvmaze"
+            ? "Le flux XMLTV n’a pas répondu. Grille de repli TVMaze pour les chaînes francophones du jour."
+            : "Aucun flux TV n’a répondu. La grille ci-dessous est un exemple local, pas le conducteur officiel."}
       </aside>
 
       <div className="mt-8 max-w-3xl space-y-4 text-[15px] leading-7 text-zinc-300">
@@ -83,7 +95,7 @@ export default async function ProgrammeTvPage() {
       </div>
 
       <div className="mt-12">
-        <TvBoard programs={programs} />
+        <TvBoard programs={programs} now={now} />
       </div>
     </div>
   );

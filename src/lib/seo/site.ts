@@ -31,11 +31,11 @@ function resolveSiteUrl() {
 
 export const SITE_CONFIG = {
   name: "Manchoufouch",
-  tagline: "Annonces digitales",
+  tagline: "Annonces digitales et services pratiques",
   /** Title SEO homepage (sans suffixe marque). */
-  seoTitle: "Annonces digitales et SEO au Maroc",
+  seoTitle: "Annonces digitales, nouveautés SEO et services pratiques au Maroc",
   description:
-    "Manchoufouch repère les nouveaux sites web, marques émergentes, comptes Instagram et nouveautés SEO au Maroc et à l'international. Fiches rédigées, sans échange de lien.",
+    "Manchoufouch publie des annonces digitales et des fiches métiers au Maroc, et met à jour pharmacies de garde, matchs du jour et programme TV. Sans échange de lien.",
   url: resolveSiteUrl(),
   locale: "fr_MA",
   twitter: "@manchoufouch",

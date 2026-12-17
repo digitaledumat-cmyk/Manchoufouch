@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { AnnonceExplorer } from "@/components/annonces/annonce-explorer";
+import { CoverImage } from "@/components/media/cover-image";
 import { Breadcrumb } from "@/components/annonces/breadcrumb";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CATEGORIES, getAnnoncesByCategory, getCategory } from "@/data/annonces";
 import { toCard } from "@/lib/annonces";
+import { coverForCategory } from "@/lib/covers";
 import { collectionPageJsonLd } from "@/lib/seo/editorial-jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -47,7 +49,7 @@ export default async function CategoryPage({ params }: PageProps) {
   }));
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <JsonLd data={collectionPageJsonLd(category)} />
       <Breadcrumb
         items={[
@@ -55,9 +57,17 @@ export default async function CategoryPage({ params }: PageProps) {
           { name: category.shortName },
         ]}
       />
-      <h1 className="mt-6 max-w-3xl text-4xl font-semibold text-white sm:text-5xl">
+      <h1 className="mt-6 max-w-3xl text-4xl font-semibold text-white">
         {category.h1}
       </h1>
+      <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-lg border border-white/10">
+        <CoverImage
+          src={coverForCategory(category.slug).src}
+          alt={coverForCategory(category.slug).alt}
+          sizes="(min-width: 1280px) 1100px, 100vw"
+          priority
+        />
+      </div>
       <div className="mt-6 max-w-3xl space-y-4 text-[15px] leading-7 text-zinc-300">
         {category.paragraphs.map((paragraph) => (
           <p key={paragraph.slice(0, 24)}>{paragraph}</p>

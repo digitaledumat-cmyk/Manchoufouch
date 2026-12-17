@@ -1,8 +1,13 @@
+import { METIER_ANNONCES } from "@/data/annonces-metiers";
+
 export const CATEGORY_SLUGS = [
   "nouveaux-sites-web",
   "comptes-instagram-marques",
   "nouveautes-seo-digital",
-  "outils-ressources",
+  "restaurant",
+  "entreprise",
+  "distribution",
+  "fabrication",
 ] as const;
 
 export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
@@ -17,7 +22,11 @@ export type AnnonceIcon =
   | "spark"
   | "bot"
   | "pen"
-  | "radar";
+  | "radar"
+  | "utensils"
+  | "building"
+  | "truck"
+  | "factory";
 
 export type RichBlock =
   | { kind: "p"; text: string }
@@ -43,6 +52,8 @@ export type Annonce = {
   launchDate: string;
   market: string;
   niche: string;
+  /** Ville principale, utilisée par la recherche. */
+  city?: string;
   status: string;
   featured: boolean;
   isNew: boolean;
@@ -114,18 +125,63 @@ export const CATEGORIES: Category[] = [
     ],
   },
   {
-    slug: "outils-ressources",
-    name: "Outils & Ressources Digitales",
-    shortName: "Outils",
-    navLabel: "Outils",
-    h1: "Outils et ressources pour les équipes digitales",
-    metaTitle: "Outils et ressources digitales",
+    slug: "restaurant",
+    name: "Restaurant & Gastronomie",
+    shortName: "Restaurant",
+    navLabel: "Restaurant",
+    h1: "Restaurants et adresses gastronomiques au Maroc",
+    metaTitle: "Restaurants et gastronomie au Maroc",
     metaDescription:
-      "Sélection d'outils et de ressources digitales utiles au Maroc : briefs éditoriaux, suivi d'indexation, méthodes et limites d'usage.",
+      "Annonces de restaurants, cafés et tables au Maroc : ville, cuisine, promesse réelle et lecture utile avant de réserver.",
     paragraphs: [
-      "Les équipes digitales au Maroc jonglent souvent avec peu de temps et plusieurs langues. Un bon outil ne remplace pas une décision éditoriale, mais il peut rendre visible ce qui était bricolé dans un tableur : le brief d'une page, l'état d'indexation d'une URL, le suivi d'une refonte. Cette rubrique présente des ressources que la rédaction a examinées assez pour dire à qui elles servent, et où elles s'arrêtent.",
-      "Nous décrivons le problème traité, le flux de travail, et le type d'organisation concernée : freelance, studio, marque en lancement, média. Les critères sont les mêmes que pour un site : offre compréhensible, accès identifiable, absence de promesse magique sur les classements. Un outil qui se vend comme une machine à backlinks ou à textes automatiques sans relecture n'a pas sa place ici.",
-      "Chaque fiche précise aussi le geste humain qui reste indispensable. Un brief n'est utile que si quelqu'un connaît le client. Un radar d'indexation n'est utile que si quelqu'un corrige la page. Nous indiquons les liens officiels en nofollow, pour que le lecteur aille vérifier la source sans que Manchoufouch ne transforme cette recommandation en signal de popularité vendu.",
+      "Une adresse se juge à ce qu'on peut y manger, à qui elle s'adresse, et à ce qu'elle ne prétend pas être. Cette rubrique rassemble des restaurants, cafés et tables qui ouvrent, changent de carte ou se font connaître au Maroc. Chaque fiche dit la ville, le quartier, le type de cuisine et le public visé, sans recopier un communiqué de lancement. Un restaurant de Casablanca n'a pas le même rythme qu'une table de Marrakech, et le lecteur doit le voir dès le premier paragraphe.",
+      "Nous décrivons ce qui est vérifiable : le lieu, l'offre, la façon de réserver, la présence en ligne. Nous ne publions pas de note sur cinq, parce qu'une étoile inventée n'aide ni le client ni la salle. Si le site promet une vue, un four ou un menu que la rédaction n'a pas pu situer, la fiche le dit. Les liens vers la carte ou la réservation sont en nofollow : ils servent au lecteur, ils ne sont pas un échange de popularité.",
+      "La rubrique couvre aussi les adresses qui mêlent salle et marque, comme un café qui vend son grain ou une table qui documente ses producteurs. Le critère reste le même que pour un site : l'annonce doit apprendre quelque chose à quelqu'un qui habite la ville ou qui prépare un déplacement, sans texte masqué et sans mot-clé répété pour faire semblant d'être un guide.",
+    ],
+  },
+  {
+    slug: "entreprise",
+    name: "Entreprise & Services B2B",
+    shortName: "Entreprise",
+    navLabel: "Entreprise",
+    h1: "Entreprises et services B2B au Maroc",
+    metaTitle: "Entreprises et services B2B au Maroc",
+    metaDescription:
+      "Annonces d'entreprises et de services B2B au Maroc : offre, clients visés, ville et limites, sans plaquette recopiée.",
+    paragraphs: [
+      "Une entreprise ne se résume pas à un slogan sur sa page d'accueil. Cette rubrique présente des sociétés et des services B2B installés au Maroc, ou qui y ouvrent un bureau, lorsque l'offre peut être expliquée à un acheteur pressé. Nous nommons le métier, la ville, le type de client et ce que la prestation ne couvre pas. Un cabinet qui fait de la conformité n'est pas une agence de publicité, et la fiche doit empêcher cette confusion.",
+      "Le lecteur visé est un responsable qui compare des prestataires, pas un moteur que l'on cherche à remplir de synonymes. Chaque annonce dit comment joindre l'équipe, sur quel marché elle travaille, et quelle preuve publique existe : une méthode, une référence nommable, un outil, un bureau. Nous refusons les textes qui promettent « le leader » sans dire leader de quoi, ni les pages construites seulement pour vendre un lien.",
+      "Les services numériques, le conseil, la logistique de bureau et les outils internes ont leur place ici s'ils s'adressent à d'autres organisations. La rédaction date la fiche et la met à jour quand l'offre change. Le lien vers le site de l'entreprise part en nofollow, pour que le lecteur vérifie la source sans que Manchoufouch ne transforme la mention en signal vendu.",
+    ],
+  },
+  {
+    slug: "distribution",
+    name: "Distribution & Commerce",
+    shortName: "Distribution",
+    navLabel: "Distribution",
+    h1: "Distribution et commerce au Maroc",
+    metaTitle: "Distribution et commerce au Maroc",
+    metaDescription:
+      "Annonces de distribution et de commerce au Maroc : circuits, villes, marques distribuées et conditions réelles d'accès.",
+    paragraphs: [
+      "Distribuer au Maroc, ce n'est pas seulement avoir un entrepôt et un catalogue PDF. Cette rubrique suit les enseignes, grossistes et réseaux qui rendent un produit trouvable : dans quelles villes, pour quels détaillants, avec quel délai et quelle contrainte. Une fiche utile dit si l'on livre Casa et l'Oriental, si le minimum de commande existe, et si la marque est exclusive ou déjà en rayon partout.",
+      "Nous écartons les annonces qui listent des secteurs sans dire un seul produit. Le commerce de détail, l'importation spécialisée et les places de marché locales sont décrits à hauteur d'un acheteur : que peut-il commander, où le retire-t-il, qui répond au téléphone. Les prix promotionnels datés sont évités, parce qu'une page statique ne doit pas afficher une offre déjà terminée.",
+      "Le lien vers la boutique ou le portail professionnel est en nofollow. Il permet de vérifier le stock ou le formulaire, il ne sert pas à gonfler la popularité du domaine. Quand un réseau ouvre une ville de plus, la date de mise à jour de la fiche change. C'est cette précision, plus qu'une liste de mots-clés, qui rend la rubrique consultable.",
+    ],
+  },
+  {
+    slug: "fabrication",
+    name: "Fabrication & Industrie",
+    shortName: "Fabrication",
+    navLabel: "Fabrication",
+    h1: "Fabrication et industrie au Maroc",
+    metaTitle: "Fabrication et industrie au Maroc",
+    metaDescription:
+      "Annonces d'ateliers et d'industriels au Maroc : métier, site de production, capacité et clients, sans brochure creuse.",
+    paragraphs: [
+      "Une usine ou un atelier mérite mieux qu'une page « nous sommes leaders de la qualité ». Cette rubrique présente des fabricants installés au Maroc lorsque l'on peut dire ce qu'ils produisent, où, et pour qui. Textile, agroalimentaire, emballage, pièce mécanique ou petit atelier de marque : le critère est le même. Le lecteur doit comprendre le geste industriel, pas seulement le secteur d'activité coché dans un formulaire.",
+      "Nous indiquons la ville du site, le type de série, et les limites connues : sous-traitance ou marque propre, export ou marché local, délai typique s'il est public. Nous ne inventons pas une certification. Si le site parle d'une norme sans la montrer, la fiche le signale au lieu de la reprendre comme un fait. Les photos d'usine génériques ne remplacent pas une adresse.",
+      "Les donneurs d'ordre et les marques qui cherchent un façonnier sont le public principal. Les liens vers la société partent en nofollow, pour une vérification, pas pour un échange de lien. Une capacité qui change, une nouvelle ligne ou une fermeture d'atelier justifient une mise à jour datée. Sans cela, l'annonce devient une brochure périmée, et nous ne la laissons pas en ligne telle quelle.",
     ],
   },
 ];
@@ -764,7 +820,7 @@ export const ANNONCES: Annonce[] = [
       "Un outil de brief qui oblige à poser l'intention, la preuve et la langue avant de produire un texte pour le web marocain.",
     metaDescription:
       "Qalam, outil de briefs SEO en français : pour qui, comment il cadre une page, et ce qu'il ne rédige pas à votre place.",
-    category: "outils-ressources",
+    category: "nouveautes-seo-digital",
     tags: ["outil", "brief", "seo", "rédaction", "francophonie"],
     publishedAt: "2026-12-08T08:00:00+01:00",
     updatedAt: "2026-12-08T08:00:00+01:00",
@@ -839,7 +895,7 @@ export const ANNONCES: Annonce[] = [
       "Un tableau sobre qui suit les URL envoyées, vues et ignorées après une refonte, sans mélanger cela avec un score magique.",
     metaDescription:
       "Radar Index, outil de suivi d'indexation pour refontes et médias : usage, limites et lecture éditoriale.",
-    category: "outils-ressources",
+    category: "nouveautes-seo-digital",
     tags: ["outil", "indexation", "seo", "refonte", "search-console"],
     publishedAt: "2026-10-28T08:00:00+01:00",
     updatedAt: "2026-12-03T08:00:00+01:00",
@@ -913,6 +969,7 @@ export const ANNONCES: Annonce[] = [
       },
     ],
   },
+  ...METIER_ANNONCES,
 ];
 
 export function getCategory(slug: string) {

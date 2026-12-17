@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AnnonceCard } from "@/components/annonces/annonce-card";
+import { CoverImage } from "@/components/media/cover-image";
 import { Breadcrumb } from "@/components/annonces/breadcrumb";
 import { RichContent } from "@/components/annonces/rich-content";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ANNONCES, categoryName, getAnnonce, getCategory } from "@/data/annonces";
 import { getRelatedAnnonces, toCard } from "@/lib/annonces";
+import { coverForAnnonce } from "@/lib/covers";
 import { formatDate } from "@/lib/format";
 import { annonceJsonLd } from "@/lib/seo/editorial-jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -49,6 +51,7 @@ export default async function AnnoncePage({ params }: PageProps) {
 
   const category = getCategory(annonce.category);
   const related = getRelatedAnnonces(annonce).map(toCard);
+  const cover = coverForAnnonce(annonce.slug, annonce.category);
 
   const sections = [
     { id: "presentation", title: "Présentation du projet", blocks: annonce.presentation },
@@ -58,7 +61,7 @@ export default async function AnnoncePage({ params }: PageProps) {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <JsonLd data={annonceJsonLd(annonce)} />
       <Breadcrumb
         items={[
@@ -71,37 +74,43 @@ export default async function AnnoncePage({ params }: PageProps) {
         ]}
       />
 
-      <header className="mt-6 max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href={`/categorie/${annonce.category}`}
-            className="rounded-full border border-[#7C3AED]/40 bg-[#7C3AED]/10 px-2.5 py-1 text-xs font-medium text-[#DDD6FE]"
-          >
-            {categoryName(annonce.category)}
-          </Link>
-          {annonce.isNew ? (
-            <span className="rounded-full bg-[#F59E0B] px-2 py-0.5 text-[11px] font-semibold text-black">
-              Nouveau
-            </span>
-          ) : null}
-          {annonce.featured ? (
-            <span className="rounded-full border border-[#F59E0B]/40 px-2 py-0.5 text-[11px] font-semibold text-[#F59E0B]">
-              À la une
-            </span>
-          ) : null}
+      <header className="mt-8 max-w-3xl space-y-4">
+        <h1 className="text-4xl font-semibold text-white">{annonce.title}</h1>
+        <p className="text-lg leading-8 text-zinc-300 sm:text-xl">{annonce.excerpt}</p>
+        <div className="flex flex-wrap gap-x-8 gap-y-3 border-y border-white/10 py-4 text-sm">
+          <p>
+            <span className="block text-zinc-500">Rubrique</span>
+            <Link href={`/categorie/${annonce.category}`} className="text-white hover:text-[#DDD6FE]">
+              {categoryName(annonce.category)}
+            </Link>
+          </p>
+          <p>
+            <span className="block text-zinc-500">Publié</span>
+            <time dateTime={annonce.publishedAt} className="text-white">
+              {formatDate(annonce.publishedAt)}
+            </time>
+          </p>
+          <p>
+            <span className="block text-zinc-500">Mis à jour</span>
+            <time dateTime={annonce.updatedAt} className="text-white">
+              {formatDate(annonce.updatedAt)}
+            </time>
+          </p>
+          <p>
+            <span className="block text-zinc-500">Lieu</span>
+            <span className="text-white">{annonce.city || annonce.market}</span>
+          </p>
         </div>
-        <h1 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">
-          {annonce.title}
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-zinc-300">{annonce.excerpt}</p>
-        <p className="mt-4 text-sm text-zinc-500">
-          Publié le{" "}
-          <time dateTime={annonce.publishedAt}>{formatDate(annonce.publishedAt)}</time>
-          {" · "}
-          Mis à jour le{" "}
-          <time dateTime={annonce.updatedAt}>{formatDate(annonce.updatedAt)}</time>
-        </p>
       </header>
+
+      <div className="relative mt-8 aspect-video overflow-hidden rounded-lg border border-white/10">
+        <CoverImage
+          src={cover.src}
+          alt={cover.alt}
+          sizes="(min-width: 1280px) 1100px, 100vw"
+          priority
+        />
+      </div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article className="space-y-10">

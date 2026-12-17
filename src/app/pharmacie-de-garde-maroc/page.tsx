@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 
 import { Breadcrumb } from "@/components/annonces/breadcrumb";
+import { CoverImage } from "@/components/media/cover-image";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PharmacyBoard } from "@/components/tools/pharmacy-board";
+import { SERVICE_COVERS } from "@/lib/covers";
 import { getPharmacies } from "@/lib/providers/pharmacies";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { toolPageJsonLd } from "@/lib/seo/tool-jsonld";
@@ -12,7 +14,7 @@ export const revalidate = 86400;
 const PATH = "/pharmacie-de-garde-maroc";
 const TITLE = "Pharmacie de garde Maroc : liste par ville";
 const DESCRIPTION =
-  "Pharmacie de garde au Maroc, de jour ou de nuit : Casablanca, Rabat, Marrakech, Tanger, Fès et Agadir. Vérifiez par téléphone avant de vous déplacer.";
+  "Pharmacie de garde au Maroc, de jour ou de nuit : Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir, Meknès et Oujda. Vérifiez par téléphone avant de vous déplacer.";
 
 const FAQS = [
   {
@@ -45,7 +47,7 @@ export default async function PharmacieDeGardePage() {
   const { pharmacies, source } = await getPharmacies();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <JsonLd
         data={toolPageJsonLd({
           path: PATH,
@@ -60,16 +62,24 @@ export default async function PharmacieDeGardePage() {
           { name: "Pharmacie de garde" },
         ]}
       />
-      <p className="mt-6 text-sm font-medium text-[#F59E0B]">Services & outils</p>
-      <h1 className="mt-3 max-w-3xl text-4xl font-semibold text-white sm:text-5xl">
+      <p className="mt-6 text-sm text-zinc-400">Services</p>
+      <h1 className="mt-3 max-w-3xl text-4xl font-semibold text-white">
         Pharmacie de Garde au Maroc : Liste par Ville (Jour & Nuit)
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-zinc-300">
         Retrouvez une officine de garde dans les grandes villes du Royaume, de
         jour comme de nuit. La page est recalculée toutes les 24 heures.
       </p>
+      <div className="relative mt-8 aspect-[16/7] overflow-hidden rounded-lg border border-white/10">
+        <CoverImage
+          src={SERVICE_COVERS.pharmacie.src}
+          alt={SERVICE_COVERS.pharmacie.alt}
+          sizes="(min-width: 1280px) 1100px, 100vw"
+          priority
+        />
+      </div>
 
-      <aside className="mt-6 rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-4 text-sm leading-6 text-zinc-100">
+      <aside className="mt-6 rounded-lg border border-[#F59E0B]/30 bg-[#111114] p-4 text-sm leading-6 text-zinc-200">
         {source === "fallback"
           ? "Liste indicative : le flux officiel n’est pas connecté. Ces fiches décrivent un tour de garde type par grande ville. Appelez toujours la pharmacie avant de vous déplacer."
           : "Données issues du flux configuré, mises à jour au plus toutes les 24 heures. Confirmez l’ouverture par téléphone avant de vous déplacer."}

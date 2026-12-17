@@ -6,19 +6,27 @@ import type { Match } from "@/lib/providers/matchs";
 import { formatCasablancaTime } from "@/lib/format";
 
 export function MatchBoard({ matches }: { matches: Match[] }) {
-  const competitions = ["Toutes", ...new Set(matches.map((match) => match.competition))];
-  const [competition, setCompetition] = useState("Toutes");
-  const visible = matches.filter(
-    (match) => competition === "Toutes" || match.competition === competition,
+  const competitions = ["Toutes", ...new Set(matches.map((match) => match.competition))].sort(
+    (a, b) => (a === "Toutes" ? -1 : b === "Toutes" ? 1 : a.localeCompare(b, "fr")),
   );
+  const [competition, setCompetition] = useState("Toutes");
+  const [status, setStatus] = useState<"Tous" | Match["status"]>("Tous");
+  const [query, setQuery] = useState("");
+  const needle = query.trim().toLowerCase();
+  const visible = matches.filter((match) => {
+    if (competition !== "Toutes" && match.competition !== competition) return false;
+    if (status !== "Tous" && match.status !== status) return false;
+    if (!needle) return true;
+    return `${match.home} ${match.away} ${match.competition}`.toLowerCase().includes(needle);
+  });
 
   if (!matches.length) {
     return (
       <section className="rounded-2xl border border-dashed border-white/15 px-5 py-12 text-center">
-        <h2 className="text-2xl font-semibold text-white">Aucun match prévu aujourd’hui</h2>
+        <h2 className="text-2xl font-semibold text-white">Aucun match au calendrier</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-zinc-400">
-          Les compétitions suivies n’ont pas de rencontre datée d’aujourd’hui à
-          l’heure de Casablanca. Le programme est revu toutes les heures.
+          L’API ne renvoie aucune rencontre pour aujourd’hui à l’heure de
+          Casablanca. Aucune affiche n’est inventée à la place.
         </p>
       </section>
     );
@@ -34,23 +42,48 @@ export function MatchBoard({ matches }: { matches: Match[] }) {
           Horaires : Africa/Casablanca · {visible.length} match{visible.length > 1 ? "s" : ""}
         </p>
       </div>
-      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Compétition">
-        {competitions.map((item) => (
-          <button
-            key={item}
-            type="button"
-            aria-pressed={competition === item}
-            onClick={() => setCompetition(item)}
-            className={`rounded-full border px-3 py-1.5 text-sm ${
-              competition === item
-                ? "border-[#7C3AED] bg-[#7C3AED] text-white"
-                : "border-white/10 bg-[#111114] text-zinc-300"
-            }`}
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <label className="block sm:w-72">
+          <span className="sr-only">Compétition</span>
+          <select
+            value={competition}
+            onChange={(event) => setCompetition(event.target.value)}
+            className="h-11 w-full rounded-xl border border-white/10 bg-[#111114] px-3 text-sm text-white outline-none focus:border-[#7C3AED]"
           >
-            {item}
-          </button>
-        ))}
+            {competitions.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block sm:w-44">
+          <span className="sr-only">Statut</span>
+          <select
+            value={status}
+            onChange={(event) => setStatus(event.target.value as "Tous" | Match["status"])}
+            className="h-11 w-full rounded-xl border border-white/10 bg-[#111114] px-3 text-sm text-white outline-none focus:border-[#7C3AED]"
+          >
+            {["Tous", "À venir", "En direct", "Terminé", "Reporté"].map((item) => (
+              <option key={item} value={item}>
+                {item === "Tous" ? "Tous les statuts" : item}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block flex-1">
+          <span className="sr-only">Rechercher une équipe</span>
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Équipe ou compétition"
+            className="h-11 w-full rounded-xl border border-white/10 bg-[#111114] px-3 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-[#7C3AED]"
+          />
+        </label>
       </div>
+      {visible.length ? null : (
+        <p className="mt-6 text-sm text-zinc-400">Aucun match ne correspond à ce filtre.</p>
+      )}
       <ul className="mt-6 space-y-3">
         {visible.map((match) => (
           <li

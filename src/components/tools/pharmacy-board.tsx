@@ -5,7 +5,7 @@ import { Phone, Search } from "lucide-react";
 
 import type { GardeType, Pharmacy } from "@/lib/providers/pharmacies";
 
-const CITIES = ["Casablanca", "Rabat", "Marrakech", "Tanger", "Fès", "Agadir"];
+const CITIES = ["Casablanca", "Rabat", "Marrakech", "Tanger", "Fès", "Agadir", "Meknès", "Oujda"];
 
 function formatPhone(phone: string) {
   const digits = phone.replace(/\D/g, "");

@@ -1,4 +1,4 @@
-import { fetchProviderJson, asRecord, extractList, pickString } from "@/lib/providers/remote";
+import { asRecord, extractList, pickString } from "@/lib/providers/remote";
 
 export type GardeType = "Jour" | "Nuit";
 export type DataSource = "api" | "fallback";
@@ -32,6 +32,10 @@ const FALLBACK: Pharmacy[] = [
   { id: "fes-jdid-nuit", name: "Pharmacie Fès Jdid", city: "Fès", district: "Fès Jdid", address: "3 derb Sidi Ahmed Tijani", phone: "0535632020", shift: "Nuit" },
   { id: "agadir-talborjt-jour", name: "Pharmacie Talborjt", city: "Agadir", district: "Talborjt", address: "27 avenue Hassan II", phone: "0528841010", shift: "Jour" },
   { id: "agadir-marina-nuit", name: "Pharmacie de la Marina", city: "Agadir", district: "Marina", address: "4 boulevard de la Marina", phone: "0528842020", shift: "Nuit" },
+  { id: "meknes-hamria-jour", name: "Pharmacie Hamria", city: "Meknès", district: "Hamria", address: "16 avenue des FAR", phone: "0535521010", shift: "Jour" },
+  { id: "meknes-ville-nuit", name: "Pharmacie de la Ville nouvelle", city: "Meknès", district: "Ville nouvelle", address: "9 rue de Paris", phone: "0535522020", shift: "Nuit" },
+  { id: "oujda-centre-jour", name: "Pharmacie du Centre", city: "Oujda", district: "Centre-ville", address: "21 boulevard Mohammed V", phone: "0536681010", shift: "Jour" },
+  { id: "oujda-sidi-yahya-nuit", name: "Pharmacie Sidi Yahya", city: "Oujda", district: "Sidi Yahya", address: "4 rue Al Qods", phone: "0536682020", shift: "Nuit" },
 ];
 
 function normalizeShift(value: string): GardeType | null {
@@ -59,12 +63,26 @@ export function parsePharmacies(payload: unknown): Pharmacy[] {
   );
 }
 
+async function fetchHirassa(url: string, apiKey: string) {
+  const response = await fetch(url, {
+    headers: {
+      Accept: "application/json",
+      "x-api-key": apiKey,
+    },
+    next: { revalidate: 86400 },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(String(response.status));
+  return (await response.json()) as unknown;
+}
+
 export async function getPharmacies(): Promise<PharmacyFeed> {
-  const url = process.env.PHARMACIES_API_URL?.trim();
-  if (!url) return { pharmacies: FALLBACK, source: "fallback" };
+  const apiKey = process.env.HIRASSA_API_KEY?.trim();
+  const url = process.env.HIRASSA_API_URL?.trim() || process.env.PHARMACIES_API_URL?.trim();
+  if (!apiKey || !url) return { pharmacies: FALLBACK, source: "fallback" };
 
   try {
-    const payload = await fetchProviderJson(url, process.env.PHARMACIES_API_KEY?.trim(), 86400);
+    const payload = await fetchHirassa(url, apiKey);
     const pharmacies = parsePharmacies(payload);
     if (!pharmacies.length) return { pharmacies: FALLBACK, source: "fallback" };
     return { pharmacies, source: "api" };

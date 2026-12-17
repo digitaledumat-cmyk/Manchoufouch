@@ -1,5 +1,6 @@
 import {
   ANNONCES,
+  CATEGORY_SLUGS,
   type Annonce,
   type CategorySlug,
   categoryName,
@@ -17,6 +18,7 @@ export type AnnonceCardModel = Pick<
   | "launchDate"
   | "market"
   | "niche"
+  | "city"
   | "status"
   | "featured"
   | "isNew"
@@ -35,6 +37,7 @@ export function toCard(annonce: Annonce): AnnonceCardModel {
     launchDate: annonce.launchDate,
     market: annonce.market,
     niche: annonce.niche,
+    city: annonce.city,
     status: annonce.status,
     featured: annonce.featured,
     isNew: annonce.isNew,
@@ -45,7 +48,7 @@ export function toCard(annonce: Annonce): AnnonceCardModel {
 export function annonceMatchesQuery(
   annonce: Pick<
     AnnonceCardModel,
-    "title" | "headline" | "excerpt" | "tags" | "niche" | "status" | "market" | "category"
+    "title" | "headline" | "excerpt" | "tags" | "niche" | "city" | "status" | "market" | "category"
   >,
   query: string,
 ) {
@@ -57,6 +60,7 @@ export function annonceMatchesQuery(
     annonce.headline,
     annonce.excerpt,
     annonce.niche,
+    annonce.city,
     annonce.status,
     annonce.market,
     categoryName(annonce.category),
@@ -98,10 +102,5 @@ export function plainBlocks(
 }
 
 export function isCategorySlug(value: string): value is CategorySlug {
-  return (
-    value === "nouveaux-sites-web" ||
-    value === "comptes-instagram-marques" ||
-    value === "nouveautes-seo-digital" ||
-    value === "outils-ressources"
-  );
+  return (CATEGORY_SLUGS as readonly string[]).includes(value);
 }

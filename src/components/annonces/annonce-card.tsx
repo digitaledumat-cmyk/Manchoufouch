@@ -1,113 +1,58 @@
 import Link from "next/link";
-import {
-  BedDouble,
-  Camera,
-  Coffee,
-  Leaf,
-  PenLine,
-  Radar,
-  Sparkles,
-  Store,
-  Wallet,
-  Bot,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
 
-import type { AnnonceIcon, CategorySlug } from "@/data/annonces";
-import { categoryName } from "@/data/annonces";
+import { CoverImage } from "@/components/media/cover-image";
+import { getCategory } from "@/data/annonces";
 import type { AnnonceCardModel } from "@/lib/annonces";
+import { coverForAnnonce } from "@/lib/covers";
 import { formatDate } from "@/lib/format";
 
-const ICONS: Record<AnnonceIcon, LucideIcon> = {
-  wallet: Wallet,
-  bed: BedDouble,
-  store: Store,
-  instagram: Camera,
-  coffee: Coffee,
-  leaf: Leaf,
-  spark: Sparkles,
-  bot: Bot,
-  pen: PenLine,
-  radar: Radar,
-};
-
-const ACCENTS: Record<CategorySlug, string> = {
-  "nouveaux-sites-web": "from-[#7C3AED]/30 to-transparent",
-  "comptes-instagram-marques": "from-[#F59E0B]/25 to-transparent",
-  "nouveautes-seo-digital": "from-[#7C3AED]/20 to-[#F59E0B]/10",
-  "outils-ressources": "from-white/15 to-transparent",
-};
-
-export function AnnonceCard({ annonce }: { annonce: AnnonceCardModel }) {
-  const Icon = ICONS[annonce.icon];
+export function AnnonceCard({
+  annonce,
+  featured = false,
+}: {
+  annonce: AnnonceCardModel;
+  featured?: boolean;
+}) {
+  const cover = coverForAnnonce(annonce.slug, annonce.category);
+  const place = annonce.city || annonce.market;
 
   return (
-    <Link
-      href={`/annonce/${annonce.slug}`}
-      className="group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-5 transition duration-200 hover:border-[#7C3AED]/60 hover:bg-[#14141a]"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div
-          className={`relative flex size-14 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br ${ACCENTS[annonce.category]}`}
-        >
-          <Icon className="size-6 text-white" aria-hidden />
+    <article className="group h-full overflow-hidden rounded-xl border border-white/10 bg-[#111114]">
+      <Link href={`/annonce/${annonce.slug}`} className="flex h-full flex-col">
+        <div className={featured ? "grid h-full xl:grid-cols-2" : "flex h-full flex-col"}>
+          <div className={`relative overflow-hidden ${featured ? "aspect-[4/3] xl:aspect-auto xl:min-h-72" : "aspect-[4/3]"}`}>
+            <CoverImage
+              src={cover.src}
+              alt={cover.alt}
+              sizes={featured ? "(min-width: 1280px) 36rem, 100vw" : "(min-width: 1280px) 24rem, (min-width: 640px) 50vw, 100vw"}
+              priority={featured}
+            />
+          </div>
+          <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3 text-sm text-zinc-400">
+              <p className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+                <CalendarDays className="size-4" aria-hidden />
+                <time dateTime={annonce.publishedAt}>{formatDate(annonce.publishedAt)}</time>
+              </p>
+              <span className="truncate rounded-full bg-[#7C3AED]/10 px-2.5 py-0.5 text-xs font-medium text-[#DDD6FE]">
+                {getCategory(annonce.category)?.shortName ?? annonce.category}
+              </span>
+            </div>
+            <h3 className="line-clamp-2 text-lg font-medium text-white md:text-xl">
+              {annonce.headline}
+            </h3>
+            <p className="line-clamp-2 text-sm leading-6 text-zinc-400">{annonce.excerpt}</p>
+            <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+              <span className="text-sm text-zinc-300">{place}</span>
+              <span className="flex size-9 items-center justify-center rounded-md border border-white/10 text-white transition group-hover:border-[#7C3AED] group-hover:bg-[#7C3AED]">
+                <ArrowUpRight className="size-4" aria-hidden />
+                <span className="sr-only">Lire {annonce.headline}</span>
+              </span>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap justify-end gap-1.5">
-          {annonce.isNew ? (
-            <span className="rounded-full bg-[#F59E0B] px-2 py-0.5 text-[11px] font-semibold text-black">
-              Nouveau
-            </span>
-          ) : null}
-          {annonce.featured ? (
-            <span className="rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2 py-0.5 text-[11px] font-semibold text-[#F59E0B]">
-              À la une
-            </span>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400">
-        <span className="rounded-full border border-[#7C3AED]/30 bg-[#7C3AED]/10 px-2 py-0.5 font-medium text-[#DDD6FE]">
-          {categoryName(annonce.category)}
-        </span>
-        <time dateTime={annonce.publishedAt}>
-          {formatDate(annonce.publishedAt)}
-        </time>
-      </div>
-
-      <h3 className="mt-3 text-lg font-semibold text-white group-hover:text-[#DDD6FE]">
-        {annonce.headline}
-      </h3>
-      <p className="mt-2 line-clamp-2 text-sm leading-6 text-zinc-400">
-        {annonce.excerpt}
-      </p>
-
-      <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-4 text-xs">
-        <div>
-          <dt className="text-zinc-500">Niche</dt>
-          <dd className="mt-1 line-clamp-2 font-medium text-zinc-200">
-            {annonce.niche}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-zinc-500">Statut</dt>
-          <dd className="mt-1 line-clamp-2 font-medium text-zinc-200">
-            {annonce.status}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-zinc-500">Lancement</dt>
-          <dd className="mt-1 font-medium text-zinc-200">
-            <time dateTime={annonce.launchDate}>
-              {formatDate(annonce.launchDate)}
-            </time>
-          </dd>
-        </div>
-      </dl>
-
-      <span className="mt-4 text-sm font-medium text-[#C4B5FD]">
-        Voir la fiche
-      </span>
-    </Link>
+      </Link>
+    </article>
   );
 }
