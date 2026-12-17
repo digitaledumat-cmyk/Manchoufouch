@@ -135,7 +135,11 @@ export default async function AnnoncePage({ params }: PageProps) {
                   <a
                     href={link.href}
                     target="_blank"
-                    rel="nofollow noopener noreferrer"
+                    rel={
+                      link.follow
+                        ? "noopener noreferrer"
+                        : "nofollow noopener noreferrer"
+                    }
                     className="text-[#C4B5FD] underline decoration-white/20 underline-offset-4 hover:text-white"
                   >
                     {link.label}
@@ -144,8 +148,9 @@ export default async function AnnoncePage({ params }: PageProps) {
               ))}
             </ul>
             <p className="mt-3 text-sm text-zinc-500">
-              Ces liens sont en nofollow. Ils servent au lecteur, ils ne sont
-              pas un échange de popularité.
+              {annonce.links.some((link) => link.follow)
+                ? "Certains liens de cette fiche sont en dofollow, sur décision éditoriale. Les autres restent en nofollow."
+                : "Ces liens sont en nofollow. Ils servent au lecteur, ils ne sont pas un échange de popularité."}
             </p>
           </section>
         </article>

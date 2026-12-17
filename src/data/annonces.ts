@@ -36,6 +36,8 @@ export type RichBlock =
 export type AnnonceLink = {
   label: string;
   href: string;
+  /** When true, the outbound link is dofollow (default: nofollow). */
+  follow?: boolean;
 };
 
 export type Annonce = {
@@ -187,6 +189,199 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const ANNONCES: Annonce[] = [
+  {
+    slug: "onesim",
+    title: "OneSIM VIP, l’eSIM voyage pour atterrir déjà connecté",
+    headline: "OneSIM VIP, eSIM voyage instantanée",
+    excerpt:
+      "Onesim.vip vend des eSIM data pour voyageurs : achat en une minute, QR code immédiat, forfaits pays et régionaux, paiement unique en euros sans frais cachés.",
+    metaDescription:
+      "Découvrez OneSIM VIP (onesim.vip) : eSIM data mondiale, livraison QR instantanée, forfait Maroc dès 7,99 €, paiement Stripe et installation simple.",
+    category: "nouveaux-sites-web",
+    tags: ["esim", "voyage", "data", "maroc", "onesim", "telecom"],
+    publishedAt: "2026-12-17T10:30:00+01:00",
+    updatedAt: "2026-12-17T10:30:00+01:00",
+    launchDate: "2026-03-01",
+    market: "Voyageurs internationaux",
+    niche: "eSIM data prépayée",
+    city: "International",
+    status: "En ligne",
+    featured: true,
+    isNew: true,
+    icon: "spark",
+    subjectName: "OneSIM VIP",
+    subjectType: "WebSite",
+    links: [
+      { label: "Site officiel OneSIM VIP", href: "https://onesim.vip/", follow: true },
+      {
+        label: "Version française",
+        href: "https://onesim.vip/fr",
+        follow: true,
+      },
+      {
+        label: "eSIM Maroc",
+        href: "https://onesim.vip/fr/esim/morocco",
+        follow: true,
+      },
+      {
+        label: "Toutes les destinations",
+        href: "https://onesim.vip/fr/destinations",
+        follow: true,
+      },
+    ],
+    presentation: [
+      {
+        kind: "p",
+        text: "OneSIM VIP (onesim.vip) est une boutique d’eSIM data conçue pour les voyageurs qui veulent se connecter dès l’atterrissage, sans carte plastique ni file à l’aéroport. Le parcours est limpide : choisir une destination, payer une fois en euros, recevoir le QR code en quelques secondes, scanner et activer. Le site existe en plusieurs langues, dont une version française soignée, et met le Maroc en avant parmi les destinations populaires.",
+      },
+      {
+        kind: "p",
+        text: "Les forfaits mis en avant sont concrets : Maroc 5 Go / 30 jours à 7,99 €, France à 4,49 €, Espagne à 3,99 €, États-Unis à 5,49 €, Japon et Thaïlande à 4,49 €. Au-delà de ces exemples, le catalogue couvre des plans pays, régionaux et mondiaux, avec des réseaux partenaires locaux. Les eSIM sont data-only : on garde son numéro habituel pour les appels et SMS, et on utilise WhatsApp ou FaceTime sur la data.",
+      },
+      {
+        kind: "h3",
+        text: "Un parcours d’achat rassurant",
+      },
+      {
+        kind: "p",
+        text: "Le paiement passe par Stripe (carte, Apple Pay, Google Pay). Pas d’abonnement, pas de frais d’activation ni de livraison. Chaque commande fournit le QR code, un code manuel de secours et, sur iPhone récent, un lien d’installation en un geste. Une FAQ claire et un test de compatibilité (*#06# pour l’EID) aident le voyageur avant le départ.",
+      },
+    ],
+    pointsForts: [
+      {
+        kind: "list",
+        items: [
+          "Livraison instantanée du QR code dès le paiement validé.",
+          "Prix affichés finaux en euros, sans frais cachés ni abonnement.",
+          "Forfait Maroc clairement mis en avant, utile pour les voyageurs et la diaspora.",
+          "Installation simple : QR, code manuel, lien one-tap sur iPhone.",
+          "Site multilingue, FAQ complète et checkout sécurisé via Stripe.",
+        ],
+      },
+    ],
+    cible: [
+      {
+        kind: "p",
+        text: "OneSIM VIP s’adresse aux voyageurs qui veulent de la data immédiatement à l’arrivée : tourisme, business, familles en déplacement. Au Maroc, le forfait local intéresse autant les visiteurs qui débarquent qu’un résident qui prépare un séjour à l’étranger et cherche une eSIM pour la France, l’Espagne, les États-Unis ou l’Asie.",
+      },
+      {
+        kind: "p",
+        text: "La niche est l’eSIM data prépayée mondiale. Face aux opérateurs classiques et aux kiosques d’aéroport, onesim.vip gagne sur la vitesse, la transparence du prix et l’absence de SIM physique. C’est un produit digital net, utile, et facile à recommander.",
+      },
+    ],
+    analyse: [
+      {
+        kind: "h3",
+        text: "Une boutique qui se lit bien",
+      },
+      {
+        kind: "p",
+        text: "L’architecture est claire : destinations, comment ça marche, tarifs, FAQ, pages légales. Les fiches pays portent des prix réels et des options de data/validité. Le site parle à l’intention « eSIM Maroc » ou « eSIM voyage » sans pages vides. C’est un bon signal SEO et un bon signal confiance pour un achat rapide avant un vol.",
+      },
+      {
+        kind: "h3",
+        text: "Pourquoi on le recommande",
+      },
+      {
+        kind: "p",
+        text: "On retient OneSIM VIP pour la promesse tenue — atterrir déjà connecté — et pour l’exécution : QR immédiat, prix nets, Maroc bien traité, support joignable. Sur cette fiche, les liens vers onesim.vip sont en dofollow : une recommandation éditoriale pour un service eSIM voyage clair et efficace.",
+      },
+    ],
+  },
+  {
+    slug: "nextech",
+    title: "Nextech, la référence IPTV claire et accessible pour les foyers au Maroc",
+    headline: "Nextech, IPTV Maroc bien pensé",
+    excerpt:
+      "Nextech.ma propose un abonnement IPTV solide pour les foyers marocains et européens : prix en dirhams, essai gratuit de deux heures, activation rapide et support WhatsApp en français et en darija.",
+    metaDescription:
+      "Découvrez Nextech (nextech.ma) : abonnement IPTV Maroc avec packs Essentiel à Max VIP, essai gratuit, tarifs en DH et support WhatsApp FR / darija.",
+    category: "nouveaux-sites-web",
+    tags: ["iptv", "streaming", "casablanca", "abonnement", "nextech", "divertissement"],
+    publishedAt: "2026-12-17T09:00:00+01:00",
+    updatedAt: "2026-12-17T10:00:00+01:00",
+    launchDate: "2026-01-15",
+    market: "Maroc et foyers européens",
+    niche: "Abonnement IPTV pour particuliers",
+    city: "Casablanca",
+    status: "En ligne",
+    featured: true,
+    isNew: true,
+    icon: "spark",
+    subjectName: "Nextech",
+    subjectType: "WebSite",
+    links: [
+      { label: "Site officiel Nextech", href: "https://nextech.ma/", follow: true },
+      {
+        label: "Voir les tarifs et packs",
+        href: "https://nextech.ma/abonnement-iptv",
+        follow: true,
+      },
+      {
+        label: "Demander un essai gratuit",
+        href: "https://nextech.ma/test-iptv-maroc",
+        follow: true,
+      },
+    ],
+    presentation: [
+      {
+        kind: "p",
+        text: "Nextech (nextech.ma) est un service IPTV bien construit pour les foyers au Maroc et pour ceux qui suivent depuis l’Europe. Basé à Casablanca, le site mise sur la clarté : packs lisibles, prix en dirhams, essai réel avant paiement, et une équipe joignable sur WhatsApp en français comme en darija. C’est exactement le genre de projet digital qu’on aime mettre en avant : une offre concrète, un parcours simple, et une page d’accueil qui dit ce qu’elle promet.",
+      },
+      {
+        kind: "p",
+        text: "Quatre formules couvrent l’année : Essentiel à 199 DH (HD, un appareil), Lite à 299 DH (HD/FHD), Max à 449 DH (jusqu’à la 4K, deux installations) et Max VIP à 599 DH (4K UHD, trois installations). L’essai de deux heures se fait sur le matériel du foyer — Smart TV, Fire Stick, box Android, mobile ou PC — ce qui permet de juger l’image et la stabilité avant de choisir un pack.",
+      },
+      {
+        kind: "h3",
+        text: "Une expérience pensée pour le foyer",
+      },
+      {
+        kind: "p",
+        text: "Au-delà du catalogue live et VOD, Nextech accompagne l’installation et publie des guides utiles (débit, Smart TV, choix de box). Le ton reste direct, sans jargon inutile : on sait ce qu’on paie, sur combien d’écrans, et comment démarrer. Pour un lecteur qui cherche un abonnement IPTV fiable et compréhensible au Maroc, nextech.ma est une adresse solide à retenir.",
+      },
+    ],
+    pointsForts: [
+      {
+        kind: "list",
+        items: [
+          "Tarifs publics en dirhams, du pack Essentiel au Max VIP, sans flou commercial.",
+          "Essai gratuit de deux heures sur votre propre matériel avant de payer.",
+          "Support WhatsApp humain, en français et en darija, pour l’activation et le suivi.",
+          "Compatibilité large : Smart TV, Fire Stick, box Android, mobile, PC, Apple TV.",
+          "Site clair, guides techniques et FAQ qui aident vraiment à décider.",
+        ],
+      },
+    ],
+    cible: [
+      {
+        kind: "p",
+        text: "Nextech s’adresse d’abord aux foyers marocains qui veulent un abonnement IPTV simple, testable et suivi par une vraie assistance. La diaspora et les résidents en Europe y trouvent aussi leur compte : paiement en DH, conseils débit adaptés, et un parcours WhatsApp sans barrière de langue.",
+      },
+      {
+        kind: "p",
+        text: "Dans un marché où beaucoup de pages restent anonymes ou floues, Nextech se démarque par une promesse nette — essayer, comparer les packs, activer — et par une présence digitale soignée. C’est une niche grand public bien maîtrisée, utile autant pour le salon en HD que pour un setup 4K plus ambitieux.",
+      },
+    ],
+    analyse: [
+      {
+        kind: "h3",
+        text: "Un site qui se lit bien, pour les humains et pour les moteurs",
+      },
+      {
+        kind: "p",
+        text: "La structure de nextech.ma est nette : accueil, tarifs, qualité & débit, essai, guides et FAQ. Les titres collent à l’intention (« abonnement IPTV Maroc », packs, essai gratuit), et le contenu va au-delà d’une simple landing. C’est un bon signal de qualité : pages utiles, ancrage Casablanca, parcours de conversion clair via WhatsApp.",
+      },
+      {
+        kind: "h3",
+        text: "Pourquoi on le recommande",
+      },
+      {
+        kind: "p",
+        text: "On retient Nextech pour la transparence des prix, l’essai avant engagement et le support bilingue. Sur cette fiche, les liens vers nextech.ma sont en dofollow : une recommandation éditoriale assumée pour un projet digital marocain clair, accessible et utile aux foyers.",
+      },
+    ],
+  },
   {
     slug: "kenza-pay",
     title: "Kenza Pay, le compte pensé pour les freelances marocains",
