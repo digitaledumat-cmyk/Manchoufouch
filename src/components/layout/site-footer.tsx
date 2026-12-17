@@ -14,9 +14,9 @@ export function SiteFooter({ nav }: { nav: NavItem[] }) {
             <Image
               src="/logo.png"
               alt={SITE_CONFIG.name}
-              width={723}
-              height={616}
-              className="h-auto w-36"
+              width={684}
+              height={568}
+              className="h-auto w-40"
             />
           </Link>
           <div className="grid gap-8 sm:grid-cols-3">
