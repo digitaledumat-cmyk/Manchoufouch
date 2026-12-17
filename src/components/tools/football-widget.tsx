@@ -4,14 +4,15 @@ import { createElement, useEffect } from "react";
 
 const WIDGET_SRC = "https://widgets.api-sports.io/3.1.0/widgets.js";
 
-const WIDGET_KEY = "74ab312f65c4710ae6d79f73b9a1bff7";
-
 function widget(props: Record<string, string>) {
   return createElement("api-sports-widget", props);
 }
 
 export function FootballWidget() {
+  const apiKey = process.env.NEXT_PUBLIC_FOOTBALL_WIDGET_KEY?.trim() ?? "";
+
   useEffect(() => {
+    if (!apiKey) return;
     const boot = () => {
       const pending = document.querySelector(
         "api-sports-widget[data-type='leagues']:not(.initialized)",
@@ -38,7 +39,7 @@ export function FootballWidget() {
       boot();
     };
     document.body.appendChild(script);
-  }, []);
+  }, [apiKey]);
 
   return (
     <section aria-labelledby="competitions-widget">
@@ -49,16 +50,25 @@ export function FootballWidget() {
         Ligues par pays, logos inclus, horaires en heure de Casablanca.
       </p>
       <div className="mt-5 rounded-2xl border border-white/10 bg-[#111114] p-2 sm:p-4">
-        {widget({ "data-type": "leagues" })}
-        {widget({
-          "data-type": "config",
-          "data-key": WIDGET_KEY,
-          "data-sport": "football",
-          "data-lang": "fr",
-          "data-theme": "dark",
-          "data-timezone": "Africa/Casablanca",
-          "data-show-logos": "true",
-        })}
+        {apiKey ? (
+          <>
+            {widget({ "data-type": "leagues" })}
+            {widget({
+              "data-type": "config",
+              "data-key": apiKey,
+              "data-sport": "football",
+              "data-lang": "fr",
+              "data-theme": "dark",
+              "data-timezone": "Africa/Casablanca",
+              "data-show-logos": "true",
+              "data-show-errors": "true",
+            })}
+          </>
+        ) : (
+          <p className="p-3 text-sm text-zinc-400">
+            Configurez `NEXT_PUBLIC_FOOTBALL_WIDGET_KEY` pour afficher le widget.
+          </p>
+        )}
       </div>
     </section>
   );
