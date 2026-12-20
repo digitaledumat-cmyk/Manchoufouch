@@ -5,9 +5,15 @@ import { getAnnoncesByCategory } from "@/data/annonces";
 import { latestUpdatedAt } from "@/lib/annonces";
 import { SITE_CONFIG } from "@/lib/seo/site";
 
+const SITEMAP_CONTENT_UPDATED_AT = new Date("2026-12-20T02:30:00.000Z");
+
+function latestSitemapDate(value: Date) {
+  return value > SITEMAP_CONTENT_UPDATED_AT ? value : SITEMAP_CONTENT_UPDATED_AT;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = SITE_CONFIG.url.replace(/\/$/, "");
-  const latest = new Date(latestUpdatedAt(ANNONCES));
+  const latest = latestSitemapDate(new Date(latestUpdatedAt(ANNONCES)));
 
   const staticRoutes: MetadataRoute.Sitemap = (
     [
@@ -44,12 +50,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  const categories: MetadataRoute.Sitemap = CATEGORIES.map((category) => ({
-    url: `${origin}/categorie/${category.slug}`,
-    lastModified: new Date(latestUpdatedAt(getAnnoncesByCategory(category.slug))),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  const categories: MetadataRoute.Sitemap = CATEGORIES.map((category) => {
+    const categoryLatest = new Date(
+      latestUpdatedAt(getAnnoncesByCategory(category.slug)),
+    );
+    return {
+      url: `${origin}/categorie/${category.slug}`,
+      lastModified:
+        category.slug === "nouveaux-sites-web"
+          ? latestSitemapDate(categoryLatest)
+          : categoryLatest,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    };
+  });
 
   const annonces: MetadataRoute.Sitemap = ANNONCES.map((annonce) => ({
     url: `${origin}/annonce/${annonce.slug}`,
