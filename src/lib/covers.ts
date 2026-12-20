@@ -8,10 +8,6 @@ const ANNONCE_COVERS: Record<string, Cover> = {
     src: "/images/covers/onesim.jpg",
     alt: "Capture de la page d'accueil de onesim.vip, eSIM voyage mondiale",
   },
-  nextech: {
-    src: "/images/covers/nextech.jpg",
-    alt: "Capture de la page d'accueil de nextech.ma, abonnement IPTV Maroc",
-  },
   "kenza-pay": {
     src: "/images/covers/kenza-pay.jpg",
     alt: "Téléphone posé sur un bureau, écran de paiement visible",
